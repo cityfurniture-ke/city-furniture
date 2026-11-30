@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>City Furniture | Sofas, Chester Beds, Wardrobes, TV Stands | Athi River</title>
 <meta name="description" content="Buy sofas, Chester beds, wardrobes, TV stands and coffee tables at City Furniture, Athi River. Prices listed. Free delivery countrywide. WhatsApp 0108226684.">
 <meta property="og:type" content="website">
@@ -21,7 +21,10 @@
 }
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:80px}
-body{margin:0;background:linear-gradient(135deg,#FFFFFF 0%,#F5F9FF 45%,#EAF3FF 100%);background-attachment:fixed;color:var(--ink);font:400 17px/1.6 var(--body)}
+body{margin:0;width:100%;overflow-x:hidden;background:linear-gradient(135deg,#FFFFFF 0%,#F5F9FF 45%,#EAF3FF 100%);background-attachment:fixed;color:var(--ink);font:400 17px/1.6 var(--body)}
+button,input,select,textarea{font:inherit}
+button,a{-webkit-tap-highlight-color:transparent}
+img,video{max-width:100%;height:auto}
 img{max-width:100%;display:block}
 a{color:inherit}
 h1,h2,h3{font-family:var(--head);color:var(--navy);line-height:1.1;margin:0 0 .5em;letter-spacing:-.01em}
@@ -208,6 +211,58 @@ textarea{min-height:120px;resize:vertical}
   html{scroll-behavior:auto}.js .reveal{opacity:1;transform:none}
 }
 
+@media (max-width:1100px){
+  .container{max-width:100%}
+  .gallery{columns:2 260px}
+  .collage{height:420px}
+  .thumbs{grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}
+  .thumbs img:first-child{grid-column:auto;grid-row:auto;height:auto}
+}
+
+@media (max-width:600px){
+  h1{font-size:clamp(34px,11vw,48px)}
+  h2{font-size:clamp(26px,8vw,34px)}
+  .container{padding-left:16px;padding-right:16px}
+  .brand{font-size:20px}
+  .brand img{width:54px;height:54px}
+  .section,.band{padding:44px 0}
+  .hero{padding:42px 0 48px}
+  .hero .container{gap:28px}
+  .collage{height:280px;gap:7px}
+  .grid,.points{grid-template-columns:1fr}
+  .gallery{columns:1}
+  .gallery figure{margin-bottom:10px}
+  .filters{gap:6px}
+  .filters button{flex:1 1 calc(33.333% - 6px);min-width:96px;padding:8px}
+  .cta-row{width:100%}
+  .cta-row .btn{justify-content:center;flex:1 1 150px;text-align:center}
+  .cat{gap:22px;padding:40px 0}
+  .thumbs{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .price{padding:4px 12px}
+  .price a{align-items:center}
+  .price b{font-size:16px}
+  .contact{gap:22px}
+  .panel{padding:18px}
+  dialog img{max-width:100%;max-height:82vh}
+  .foot{grid-template-columns:1fr}
+  .site-footer{padding-bottom:88px}
+  .quickbar{padding-left:max(8px,env(safe-area-inset-left));padding-right:max(8px,env(safe-area-inset-right));padding-bottom:max(8px,env(safe-area-inset-bottom))}
+}
+
+@media (max-width:380px){
+  .brand{font-size:17px}
+  .brand img{width:48px;height:48px}
+  .collage{height:240px}
+  .filters button{flex-basis:100%}
+  .price a{gap:6px}
+}
+
+@media (orientation:landscape) and (max-height:500px){
+  .hero{padding-block:32px}
+  .collage{height:clamp(180px,55vh,280px)}
+  .section,.band{padding-block:36px}
+}
+
 </style>
 <script type="application/ld+json">
 {
@@ -359,7 +414,7 @@ document.querySelectorAll("img[data-img]").forEach(function(i){i.src=IMGS[i.data
     "1793463085040.jpg","1793600442089.jpg","1793601107714.jpg",
     "1793965418218.jpg","1793965421509.jpg","1793965480586.jpg",
     "1793965638749.jpg","1793965765977.jpg","1793965797900.jpg",
-    "IMG-20261106-WA0941.jpg","IMG-20261109-WA0008.jpg",
+    "IMG-20261109-WA0008.jpg",
     "IMG-20261109-WA0016.jpg","IMG-20261109-WA0020(1).jpg",
     "IMG-20261109-WA0022.jpg","IMG-20261109-WA0035.jpg",
     "IMG-20261109-WA0041.jpg","IMG-20261109-WA0053.jpg",
@@ -399,6 +454,7 @@ document.querySelectorAll("img[data-img]").forEach(function(i){i.src=IMGS[i.data
   const gallery = $(".gallery");
   if (gallery) {
     extraPhotos.forEach((name) => {
+      if (/logo/i.test(name)) return;
       const figure = document.createElement("figure");
       figure.dataset.cat = "photos";
       figure.tabIndex = 0;

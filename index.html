@@ -140,9 +140,7 @@ a.card:hover img{transform:scale(1.06)}
 .gallery figcaption{position:absolute;left:0;right:0;bottom:0;padding:24px 12px 10px;color:#fff;font-size:14px;background:linear-gradient(transparent,rgba(0,0,0,.7));opacity:0;transition:opacity .25s}
 .gallery figure:hover figcaption,.gallery figure:focus-within figcaption{opacity:1}
 .gallery figure[hidden]{display:none}
-.gallery video{width:100%;display:block;background:#111;border-radius:12px;object-fit:cover;aspect-ratio:4/5}
-.gallery figure[data-cat="videos"]{cursor:pointer}
-.media-video-controls{position:absolute;inset:0;border:0;background:transparent;color:#fff;font-size:38px;cursor:pointer;text-shadow:0 2px 12px rgba(0,0,0,.8)}
+.gallery video{width:100%;height:auto;display:block;background:#111;border-radius:12px;object-fit:contain;aspect-ratio:16/9}
 .gallery figure[data-cat="videos"] figcaption{opacity:1}
 dialog{border:0;padding:0;background:transparent;max-width:94vw;max-height:94vh;overflow:visible}
 dialog::backdrop{background:rgba(5,10,20,.88)}
@@ -196,6 +194,8 @@ textarea{min-height:120px;resize:vertical}
 
 @media (max-width:860px){
   .hero .container,.split,.contact,.cat,.cat:nth-of-type(even){grid-template-columns:1fr}
+  body{background-attachment:scroll}
+  .hero .container>*,.split>*,.contact>*{min-width:0}
   .referral-card{align-items:flex-start;flex-direction:column}
   .cat:nth-of-type(even) .thumbs{order:0}
   .collage{height:340px}
@@ -474,31 +474,17 @@ document.querySelectorAll("img[data-img]").forEach(function(i){i.src=IMGS[i.data
       figure.tabIndex = 0;
       const video = document.createElement("video");
       video.src = name;
-      video.muted = true;
       video.loop = true;
       video.playsInline = true;
       video.preload = "metadata";
-      video.controls = false;
+      video.controls = true;
       const caption = document.createElement("figcaption");
       caption.textContent = `Furniture video ${index + 1}`;
-      const play = document.createElement("button");
-      play.className = "media-video-controls";
-      play.type = "button";
-      play.textContent = "▶";
-      play.setAttribute("aria-label", `Play ${caption.textContent}`);
-      play.addEventListener("click", (event) => {
-        event.stopPropagation();
-        if (video.paused) {
-          $$(".gallery video").forEach((v) => { if (v !== video) v.pause(); });
-          video.play();
-          play.textContent = "Ⅱ";
-        } else {
-          video.pause();
-          play.textContent = "▶";
-        }
+      video.setAttribute("aria-label", caption.textContent);
+      video.addEventListener("play", () => {
+        $$(".gallery video").forEach((other) => { if (other !== video) other.pause(); });
       });
-      video.addEventListener("ended", () => { play.textContent = "▶"; });
-      figure.append(video, play, caption);
+      figure.append(video, caption);
       gallery.append(figure);
     });
   }
@@ -557,9 +543,10 @@ document.querySelectorAll("img[data-img]").forEach(function(i){i.src=IMGS[i.data
   if (dlg) {
     const big = $("img", dlg);
     document.addEventListener("click", (e) => {
-      const img = e.target.closest("[data-zoom], .gallery figure");
+      const img = e.target.closest("[data-zoom], .gallery figure:not([data-cat='videos'])");
       if (!img) return;
       const src = img.tagName === "IMG" ? img : $("img", img);
+      if (!src) return;
       big.src = src.currentSrc || src.src;
       big.alt = src.alt;
       dlg.showModal();

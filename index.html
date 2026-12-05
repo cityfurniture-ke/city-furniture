@@ -49,6 +49,7 @@ p{margin:0 0 1em}
 .nav a:hover{background:var(--gold);color:var(--navy)}
 .nav a.btn-wa,.nav a.btn-wa:hover{background:var(--wa);color:#FFFFFF}
 .nav a.btn-navy,.nav a.btn-navy:hover{background:var(--navy);color:#FFFFFF}
+.nav a.btn-wa{margin-left:8px}
 .nav a.active{color:var(--ink);background:var(--bg)}
 .nav a.active{font-weight:700;box-shadow:inset 0 -3px 0 var(--gold)}
 .menu-btn{display:none;margin-left:auto;width:44px;height:44px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font-size:22px;cursor:pointer}
@@ -118,10 +119,8 @@ a.card:hover img{transform:scale(1.06)}
 .split img{border-radius:var(--radius);width:100%}
 
 /* Products */
-.cat{display:grid;grid-template-columns:1.3fr 1fr;gap:36px;align-items:start;padding:56px 0;border-top:1px solid var(--line)}
+.cat{display:grid;grid-template-columns:1.1fr 1fr;gap:36px;align-items:center;padding:56px 0;border-top:1px solid var(--line)}
 .cat:first-of-type{border-top:0}
-.cat:nth-of-type(even){grid-template-columns:1fr 1.3fr}
-.cat:nth-of-type(even) .thumbs{order:2}
 .thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}
 .thumbs img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;cursor:zoom-in}
 .thumbs img:first-child{grid-column:span 2;grid-row:span 2;height:100%}
@@ -194,18 +193,21 @@ textarea{min-height:120px;resize:vertical}
 .js .reveal.in{opacity:1;transform:none}
 
 @media (max-width:860px){
-  .hero .container,.split,.contact,.cat,.cat:nth-of-type(even){grid-template-columns:1fr}
+  .hero .container,.split,.contact,.cat{grid-template-columns:1fr}
   body{background-attachment:scroll}
   .hero .container>*,.split>*,.contact>*{min-width:0}
   .referral-card{align-items:flex-start;flex-direction:column}
-  .cat:nth-of-type(even) .thumbs{order:0}
+  .cat{align-items:stretch}
   .collage{height:340px}
-  .menu-btn{display:block}
-  .nav{display:none;position:absolute;top:68px;left:0;right:0;flex-direction:column;align-items:stretch;background:var(--surface);border-bottom:1px solid var(--line);padding:10px 20px 16px;margin:0}
-  .nav.open{display:flex}
   .float-wa{display:none}
   .quickbar{display:grid}
-  .nav a{padding:12px}
+}
+@media (max-width:1000px){
+  .menu-btn{display:block}
+  .nav{display:none;position:absolute;top:68px;left:0;right:0;max-height:calc(100vh - 68px);max-height:calc(100dvh - 68px);overflow-y:auto;overscroll-behavior:contain;flex-direction:column;align-items:stretch;background:var(--surface);border-bottom:1px solid var(--line);padding:10px max(20px,env(safe-area-inset-right)) 16px max(20px,env(safe-area-inset-left));margin:0}
+  .nav.open{display:flex}
+  .nav a{min-height:44px;padding:12px}
+  .nav a.btn-wa{margin-left:0}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
@@ -271,7 +273,6 @@ textarea{min-height:120px;resize:vertical}
  "@type": "FurnitureStore",
  "name": "City Furniture",
  "telephone": "+254105807338",
- "email": "dedanmaina827@gmail.com",
  "address": {
   "@type": "PostalAddress",
   "streetAddress": "Nyambura stage",
@@ -301,8 +302,8 @@ textarea{min-height:120px;resize:vertical}
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header"><div class="container bar">
 <a class="brand" href="#home"><img data-img="logo-mark" alt="City Furniture logo" width="64" height="64">CITY FURNITURE</a>
-<button class="menu-btn" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav">☰</button>
-<nav class="nav" id="nav" aria-label="Main"><a href="#home">Home</a><a href="#about">About</a><a href="#products">Products</a><a href="#gallery">Gallery</a><a href="#contact">Contact</a><a class="btn btn-wa" data-wa="Hello City Furniture, I would like to make an enquiry." href="#" style="margin-left:8px">WhatsApp</a><a class="btn btn-navy" href="tel:+254105807338">Call</a></nav>
+<button class="menu-btn" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="nav">☰</button>
+<nav class="nav" id="nav" aria-label="Main"><a href="#home">Home</a><a href="#about">About</a><a href="#products">Products</a><a href="#gallery">Gallery</a><a href="#contact">Contact</a><a class="btn btn-wa" data-wa="Hello City Furniture, I would like to make an enquiry." href="#">WhatsApp</a><a class="btn btn-navy" href="tel:+254105807338">Call</a></nav>
 </div></header>
 <main id="main">
 <div id="home"><section class="hero"><div class="container">
@@ -349,7 +350,7 @@ textarea{min-height:120px;resize:vertical}
 </div>
 <div id="products"><section class="page-hero"><div class="container"><h1>Products and prices</h1><p>Sofas, beds, wardrobes, TV stands and coffee tables. Tap any price to order on WhatsApp.</p></div></section>
 <section class="section"><div class="container"><div class="cat reveal" id="sofas"><div class="thumbs"><img data-img="sofa-blue-set" alt="Sofa sets: Sofa blue set" data-zoom loading="lazy"><img data-img="sofa-bubble-blue" alt="Sofa sets: Sofa bubble blue" data-zoom loading="lazy"><img data-img="sofa-grey-set" alt="Sofa sets: Sofa grey set" data-zoom loading="lazy"><img data-img="sofa-bubble-grey" alt="Sofa sets: Sofa bubble grey" data-zoom loading="lazy"><img data-img="sofa-light-blue" alt="Sofa sets: Sofa light blue" data-zoom loading="lazy"><img data-img="sofa-black-sectional" alt="Sofa sets: Sofa black sectional" data-zoom loading="lazy"></div><div><h2>Sofa sets</h2><p class="muted">Velvet, chenille and linen sofas in blue, grey, black and more.</p><div class="price"><a href="#" data-item="Sofa set (1 seater)"><span>1 seater</span><b>Ksh 4,000</b></a><a href="#" data-item="Sofa set (2 seater)"><span>2 seater</span><b>Ksh 8,000</b></a><a href="#" data-item="Sofa set (3 seater)"><span>3 seater</span><b>Ksh 13,000</b></a><a href="#" data-item="Sofa set (5 seater)"><span>5 seater</span><b>Ksh 25,000</b></a><a href="#" data-item="Sofa set (7 seater)"><span>7 seater</span><b>Ksh 30,000</b></a></div><p class="hint">Tap a size to ask about it on WhatsApp. Free delivery countrywide.</p></div></div>
-<div class="cat reveal" id="beds"><div class="thumbs"><img data-img="bed-blue-side-tables" alt="Chester beds: Bed blue side tables" data-zoom loading="lazy"><img data-img="bed-green-chester" alt="Chester beds: Bed green chester" data-zoom loading="lazy"><img data-img="bed-green-side-tables" alt="Chester beds: Bed green side tables" data-zoom loading="lazy"><img data-img="bed-grey-chester" alt="Chester beds: Bed grey chester" data-zoom loading="lazy"></div><div><h2>Chester beds</h2><p class="muted">Available sizes below. Dimensions are shown as width x length (feet), and some models include built-in side tables.</p><div class="price"><a href="#" data-item="Chester bed (4 x 6)"><span>4 x 6 feet</span><b>Ksh 10,000</b></a><a href="#" data-item="Chester bed (5 x 6)"><span>5 x 6 feet</span><b>Ksh 15,000</b></a></div><p class="hint">Tap a size to ask about it on WhatsApp. Free delivery countrywide.</p></div></div>
+<div class="cat reveal" id="beds"><div class="thumbs"><img data-img="bed-blue-side-tables" alt="Chester beds: Bed blue side tables" data-zoom loading="lazy"><img data-img="bed-green-chester" alt="Chester beds: Bed green chester" data-zoom loading="lazy"><img data-img="bed-green-side-tables" alt="Chester beds: Bed green side tables" data-zoom loading="lazy"><img data-img="bed-grey-chester" alt="Chester beds: Bed grey chester" data-zoom loading="lazy"></div><div><h2>Chester beds</h2><p class="muted">Available sizes below. Dimensions are shown as width x length (feet), and some models include built-in side tables.</p><div class="price"><a href="#" data-item="Chester bed (4 x 6)"><span>4 x 6 feet</span><b>Ksh 10,000</b></a><a href="#" data-item="Chester bed (5 x 6)"><span>5 x 6 feet</span><b>Ksh 15,000</b></a><a href="#" data-item="Chester bed (6 x 6)"><span>6 x 6 feet</span><b>Ksh 20,000</b></a></div><p class="hint">Tap a size to ask about it on WhatsApp. Free delivery countrywide.</p></div></div>
 <div class="cat reveal" id="wardrobes"><div class="thumbs"><img data-img="wardrobe-grey-3door" alt="Wardrobes: Wardrobe grey 3door" data-zoom loading="lazy"><img data-img="wardrobe-white-mirror" alt="Wardrobes: Wardrobe white mirror" data-zoom loading="lazy"></div><div><h2>Wardrobes</h2><p class="muted">Strong boards, smooth doors, hanging space and drawers.</p><div class="price"><a href="#" data-item="Wardrobe (Without doors)"><span>Without doors</span><b>Ksh 7,000</b></a><a href="#" data-item="Wardrobe (2-door plain)"><span>2-door plain</span><b>Ksh 9,000</b></a><a href="#" data-item="Wardrobe (3-door plain)"><span>3-door plain</span><b>Ksh 12,000</b></a><a href="#" data-item="Wardrobe (4-door plain)"><span>4-door plain</span><b>Ksh 15,000</b></a></div><p class="hint">Tap a size to ask about it on WhatsApp. Free delivery countrywide.</p></div></div>
 <div class="cat reveal" id="tv-stands"><div class="thumbs"><img data-img="tv-unit-white-black" alt="TV stands: Tv unit white black" data-zoom loading="lazy"><img data-img="tv-unit-grey" alt="TV stands: Tv unit grey" data-zoom loading="lazy"><img data-img="tv-stand-white-black" alt="TV stands: Tv stand white black" data-zoom loading="lazy"><img data-img="tv-stand-sofa" alt="TV stands: Tv stand sofa" data-zoom loading="lazy"></div><div><h2>TV stands</h2><p class="muted">From simple stands to display units with glass cabinets and drawers.</p><div class="price"><a href="#" data-item="TV stand (3 ft)"><span>3 ft</span><b>Ksh 7,000</b></a><a href="#" data-item="TV stand (4 ft)"><span>4 ft</span><b>Ksh 10,000</b></a><a href="#" data-item="TV stand (5 ft)"><span>5 ft</span><b>Ksh 13,000</b></a><a href="#" data-item="TV stand (6 ft)"><span>6 ft</span><b>Ksh 26,000</b></a></div><p class="hint">Tap a size to ask about it on WhatsApp. Free delivery countrywide.</p></div></div>
 <div class="cat reveal" id="coffee-tables"><div class="thumbs"><img data-img="coffee-table-marble" alt="Coffee tables: Coffee table marble" data-zoom loading="lazy"><img data-img="coffee-tables-black-gold" alt="Coffee tables: Coffee tables black gold" data-zoom loading="lazy"><img data-img="coffee-table-white" alt="Coffee tables: Coffee table white" data-zoom loading="lazy"></div><div><h2>Coffee tables</h2><p class="muted">Marble-look tops with gold trim, storage drawers and wheels.</p><div class="price"><a href="#" data-item="Coffee table (Small (2 ft))"><span>Small (2 ft)</span><b>Ksh 6,500</b></a><a href="#" data-item="Coffee table (Medium (3 ft))"><span>Medium (3 ft)</span><b>Ksh 9,500</b></a><a href="#" data-item="Coffee table (Large (4 ft))"><span>Large (4 ft)</span><b>Ksh 10,500</b></a></div><p class="hint">Tap a size to ask about it on WhatsApp. Free delivery countrywide.</p></div></div>
@@ -361,8 +362,8 @@ textarea{min-height:120px;resize:vertical}
 <div id="contact"><section class="page-hero"><div class="container"><h1>Contact and reviews</h1><p>Message us, visit the shop, or tell other customers about your experience.</p></div></section>
 <section class="section"><div class="container contact">
 <div class="panel reveal"><h2>Get in touch</h2>
-<ul class="info"><li><strong>Location</strong><br>Nyambura stage, Athi River</li><li><strong>Call</strong><br><a href="tel:+254105807338">0105807338</a></li><li><strong>WhatsApp</strong><br><a data-wa="Hello City Furniture, I would like to make an enquiry." href="#">0105807338</a></li><li><strong>SMS</strong><br><a href="sms:+254105807338">0105807338</a></li><li><strong>Email</strong><br><a href="mailto:dedanmaina827@gmail.com">dedanmaina827@gmail.com</a></li><li><strong>Opening hours</strong><br>Monday to Saturday, 8:30 am to 6:00 pm</li><li><strong>Delivery</strong><br>Free countrywide</li></ul>
-<div class="cta-row"><a class="btn btn-wa" data-wa="Hello City Furniture, I would like to make an enquiry." href="#">WhatsApp us</a><a class="btn btn-navy" href="tel:+254105807338">Call us</a><a class="btn btn-ghost" href="sms:+254105807338">SMS us</a><a class="btn btn-ghost" href="mailto:dedanmaina827@gmail.com">Email us</a><a class="btn btn-ghost" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Nyambura+stage+Athi+River">Open in Google Maps</a></div></div>
+<ul class="info"><li><strong>Location</strong><br>Nyambura stage, Athi River</li><li><strong>Call</strong><br><a href="tel:+254105807338">0105807338</a></li><li><strong>WhatsApp</strong><br><a data-wa="Hello City Furniture, I would like to make an enquiry." href="#">0105807338</a></li><li><strong>SMS</strong><br><a href="sms:+254105807338">0105807338</a></li><li><strong>Opening hours</strong><br>Monday to Saturday, 8:30 am to 6:00 pm</li><li><strong>Delivery</strong><br>Free countrywide</li></ul>
+<div class="cta-row"><a class="btn btn-wa" data-wa="Hello City Furniture, I would like to make an enquiry." href="#">WhatsApp us</a><a class="btn btn-navy" href="tel:+254105807338">Call us</a><a class="btn btn-ghost" href="sms:+254105807338">SMS us</a><a class="btn btn-ghost" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Nyambura+stage+Athi+River">Open in Google Maps</a></div></div>
 <form class="panel reveal" id="contact-form"><h2>Send an enquiry</h2>
 <label for="name">Your name</label><input id="name" name="name" required autocomplete="name">
 <label for="phone">Phone number</label><input id="phone" name="phone" type="tel" required autocomplete="tel">
@@ -385,7 +386,7 @@ textarea{min-height:120px;resize:vertical}
 <div class="foot">
 <div><h3>CITY FURNITURE</h3><p>Sofas, Chester beds, wardrobes, TV stands and coffee tables. Quality, trust, verified.</p></div>
 <div><h3>Pages</h3><a href="#home">Home</a><a href="#about">About</a><a href="#products">Products</a><a href="#gallery">Gallery</a><a href="#contact">Contact</a></div>
-<div><h3>Visit or call</h3><p>Athi River<br><a href="tel:+254105807338">Call 0105807338</a><a data-wa="Hello City Furniture, I have a question." href="#">WhatsApp 0105807338</a><a href="sms:+254105807338">SMS 0105807338</a><a href="mailto:dedanmaina827@gmail.com">Email dedanmaina827@gmail.com</a></p><p>Open Monday to Saturday<br>8:30 am to 6:00 pm</p><p>Free delivery countrywide.</p></div>
+<div><h3>Visit or call</h3><p>Athi River<br><a href="tel:+254105807338">Call 0105807338</a><a data-wa="Hello City Furniture, I have a question." href="#">WhatsApp 0105807338</a><a href="sms:+254105807338">SMS 0105807338</a></p><p>Open Monday to Saturday<br>8:30 am to 6:00 pm</p><p>Free delivery countrywide.</p></div>
 </div>
 <p class="copy">© <span id="year">2026</span> City Furniture. All rights reserved.</p>
 </div></footer>
@@ -403,6 +404,14 @@ document.querySelectorAll("img[data-img]").forEach(function(i){i.decoding="async
   "use strict";
   const PHONE = "254105807338";
   const wa = (text) => `https://wa.me/${PHONE}?text=${encodeURIComponent(text)}`;
+  const supportMessage = `Thank you for reaching out to our Customer Service Support Team! We're here to assist you. Kindly reply with the following details:
+
+✅ Your Name
+✅ Your Location
+✅ Item You Wish to Purchase
+✅ Your Active Phone Number
+
+We appreciate your cooperation and look forward to assist you!`;
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 
@@ -453,10 +462,14 @@ document.querySelectorAll("img[data-img]").forEach(function(i){i.decoding="async
     btn.addEventListener("click", () => {
       const open = nav.classList.toggle("open");
       btn.setAttribute("aria-expanded", open);
+      btn.setAttribute("aria-label", open ? "Close navigation menu" : "Open navigation menu");
       btn.textContent = open ? "✕" : "☰";
     });
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape" && nav.classList.contains("open")) btn.click();
+    });
+    document.addEventListener("click", (e) => {
+      if (nav.classList.contains("open") && !nav.contains(e.target) && !btn.contains(e.target)) btn.click();
     });
   }
 
@@ -474,13 +487,17 @@ document.querySelectorAll("img[data-img]").forEach(function(i){i.decoding="async
 
   // WhatsApp links: <a data-wa="message"> and price rows <a data-item="Sofa set (3 seater)">
   $$("[data-wa]").forEach((a) => {
-    a.href = wa(a.dataset.wa);
+    a.href = wa(supportMessage);
     a.target = "_blank";
     a.rel = "noopener";
   });
   $$("[data-item]").forEach((a) => {
     const price = $("b", a).textContent.trim();
-    a.href = wa(`Hello City Furniture, I would like the ${a.dataset.item} at ${price}.`);
+    const message = supportMessage.replace(
+      "✅ Item You Wish to Purchase",
+      `✅ Item You Wish to Purchase: ${a.dataset.item} at ${price}`
+    );
+    a.href = wa(message);
     a.target = "_blank";
     a.rel = "noopener";
   });
@@ -527,7 +544,7 @@ document.querySelectorAll("img[data-img]").forEach(function(i){i.decoding="async
   if (form) form.addEventListener("submit", (e) => {
     e.preventDefault();
     const d = new FormData(form);
-    const msg = `Hello City Furniture,\nName: ${d.get("name")}\nPhone: ${d.get("phone")}\nInterested in: ${d.get("product")}\n\n${d.get("message")}`;
+    const msg = `${supportMessage}\n\nName: ${d.get("name")}\nPhone: ${d.get("phone")}\nInterested in: ${d.get("product")}\n\n${d.get("message")}`;
     window.open(wa(msg), "_blank", "noopener");
   });
 

@@ -138,6 +138,7 @@ a.card:hover img{transform:scale(1.06)}
 .gallery{columns:3 240px;column-gap:12px}
 .gallery figure{margin:0 0 12px;break-inside:avoid;border-radius:12px;overflow:hidden;position:relative;cursor:zoom-in}
 .gallery img{width:100%;transition:transform .5s}
+.gallery video{width:100%;display:block;aspect-ratio:9/16;object-fit:cover;background:#111}
 .gallery figure:hover img{transform:scale(1.05)}
 .gallery figcaption{position:absolute;left:0;right:0;bottom:0;padding:24px 12px 10px;color:#fff;font-size:14px;background:linear-gradient(transparent,rgba(0,0,0,.7));opacity:0;transition:opacity .25s}
 .gallery figure:hover figcaption,.gallery figure:focus-within figcaption{opacity:1}
@@ -357,7 +358,7 @@ textarea{min-height:120px;resize:vertical}
 </div></section>
 </div>
 <div id="gallery"><section class="page-hero"><div class="container"><h1>Gallery</h1><p>Real pieces from our shop. Tap a photo to see it larger.</p></div></section>
-<section class="section"><div class="container"><div class="filters" role="group" aria-label="Filter gallery"><button aria-pressed="true" data-filter="all">All</button><button aria-pressed="false" data-filter="sofas">Sofas</button><button aria-pressed="false" data-filter="beds">Beds</button><button aria-pressed="false" data-filter="wardrobes">Wardrobes</button><button aria-pressed="false" data-filter="tv-stands">TV stands</button><button aria-pressed="false" data-filter="coffee-tables">Coffee tables</button><button aria-pressed="false" data-filter="photos">More photos</button></div><div class="gallery"><figure data-cat="sofas" tabindex="0"><img data-img="sofa-blue-set" alt="Sofa sets: Sofa blue set" loading="lazy"><figcaption>Sofa sets</figcaption></figure><figure data-cat="sofas" tabindex="0"><img data-img="sofa-bubble-blue" alt="Sofa sets: Sofa bubble blue" loading="lazy"><figcaption>Sofa sets</figcaption></figure><figure data-cat="sofas" tabindex="0"><img data-img="sofa-grey-set" alt="Sofa sets: Sofa grey set" loading="lazy"><figcaption>Sofa sets</figcaption></figure><figure data-cat="sofas" tabindex="0"><img data-img="sofa-bubble-grey" alt="Sofa sets: Sofa bubble grey" loading="lazy"><figcaption>Sofa sets</figcaption></figure><figure data-cat="sofas" tabindex="0"><img data-img="sofa-light-blue" alt="Sofa sets: Sofa light blue" loading="lazy"><figcaption>Sofa sets</figcaption></figure><figure data-cat="sofas" tabindex="0"><img data-img="sofa-black-sectional" alt="Sofa sets: Sofa black sectional" loading="lazy"><figcaption>Sofa sets</figcaption></figure><figure data-cat="beds" tabindex="0"><img data-img="bed-blue-side-tables" alt="Chester beds: Bed blue side tables" loading="lazy"><figcaption>Chester beds</figcaption></figure><figure data-cat="beds" tabindex="0"><img data-img="bed-green-chester" alt="Chester beds: Bed green chester" loading="lazy"><figcaption>Chester beds</figcaption></figure><figure data-cat="beds" tabindex="0"><img data-img="bed-green-side-tables" alt="Chester beds: Bed green side tables" loading="lazy"><figcaption>Chester beds</figcaption></figure><figure data-cat="beds" tabindex="0"><img data-img="bed-grey-chester" alt="Chester beds: Bed grey chester" loading="lazy"><figcaption>Chester beds</figcaption></figure><figure data-cat="wardrobes" tabindex="0"><img data-img="wardrobe-grey-3door" alt="Wardrobes: Wardrobe grey 3door" loading="lazy"><figcaption>Wardrobes</figcaption></figure><figure data-cat="wardrobes" tabindex="0"><img data-img="wardrobe-white-mirror" alt="Wardrobes: Wardrobe white mirror" loading="lazy"><figcaption>Wardrobes</figcaption></figure><figure data-cat="tv-stands" tabindex="0"><img data-img="tv-unit-white-black" alt="TV stands: Tv unit white black" loading="lazy"><figcaption>TV stands</figcaption></figure><figure data-cat="tv-stands" tabindex="0"><img data-img="tv-unit-grey" alt="TV stands: Tv unit grey" loading="lazy"><figcaption>TV stands</figcaption></figure><figure data-cat="tv-stands" tabindex="0"><img data-img="tv-stand-white-black" alt="TV stands: Tv stand white black" loading="lazy"><figcaption>TV stands</figcaption></figure><figure data-cat="tv-stands" tabindex="0"><img data-img="tv-stand-sofa" alt="TV stands: Tv stand sofa" loading="lazy"><figcaption>TV stands</figcaption></figure><figure data-cat="coffee-tables" tabindex="0"><img data-img="coffee-table-marble" alt="Coffee tables: Coffee table marble" loading="lazy"><figcaption>Coffee tables</figcaption></figure><figure data-cat="coffee-tables" tabindex="0"><img data-img="coffee-tables-black-gold" alt="Coffee tables: Coffee tables black gold" loading="lazy"><figcaption>Coffee tables</figcaption></figure><figure data-cat="coffee-tables" tabindex="0"><img data-img="coffee-table-white" alt="Coffee tables: Coffee table white" loading="lazy"><figcaption>Coffee tables</figcaption></figure></div></div></section>
+<section class="section"><div class="container"><div class="filters" role="group" aria-label="Filter gallery"><button aria-pressed="true" data-filter="all">All</button><button aria-pressed="false" data-filter="sofas">Sofas</button><button aria-pressed="false" data-filter="beds">Beds</button><button aria-pressed="false" data-filter="wardrobes">Wardrobes</button><button aria-pressed="false" data-filter="tv-stands">TV stands</button><button aria-pressed="false" data-filter="coffee-tables">Coffee tables</button><button aria-pressed="false" data-filter="photos">More photos</button><button aria-pressed="false" data-filter="videos">Videos</button></div><div class="gallery"><figure data-cat="sofas" tabindex="0"><img data-img="sofa-blue-set" alt="Sofa sets: Sofa blue set" loading="lazy"><figcaption>Sofa sets</figcaption></figure><figure data-cat="sofas" tabindex="0"><img data-img="sofa-bubble-blue" alt="Sofa sets: Sofa bubble blue" loading="lazy"><figcaption>Sofa sets</figcaption></figure><figure data-cat="sofas" tabindex="0"><img data-img="sofa-grey-set" alt="Sofa sets: Sofa grey set" loading="lazy"><figcaption>Sofa sets</figcaption></figure><figure data-cat="sofas" tabindex="0"><img data-img="sofa-bubble-grey" alt="Sofa sets: Sofa bubble grey" loading="lazy"><figcaption>Sofa sets</figcaption></figure><figure data-cat="sofas" tabindex="0"><img data-img="sofa-light-blue" alt="Sofa sets: Sofa light blue" loading="lazy"><figcaption>Sofa sets</figcaption></figure><figure data-cat="sofas" tabindex="0"><img data-img="sofa-black-sectional" alt="Sofa sets: Sofa black sectional" loading="lazy"><figcaption>Sofa sets</figcaption></figure><figure data-cat="beds" tabindex="0"><img data-img="bed-blue-side-tables" alt="Chester beds: Bed blue side tables" loading="lazy"><figcaption>Chester beds</figcaption></figure><figure data-cat="beds" tabindex="0"><img data-img="bed-green-chester" alt="Chester beds: Bed green chester" loading="lazy"><figcaption>Chester beds</figcaption></figure><figure data-cat="beds" tabindex="0"><img data-img="bed-green-side-tables" alt="Chester beds: Bed green side tables" loading="lazy"><figcaption>Chester beds</figcaption></figure><figure data-cat="beds" tabindex="0"><img data-img="bed-grey-chester" alt="Chester beds: Bed grey chester" loading="lazy"><figcaption>Chester beds</figcaption></figure><figure data-cat="wardrobes" tabindex="0"><img data-img="wardrobe-grey-3door" alt="Wardrobes: Wardrobe grey 3door" loading="lazy"><figcaption>Wardrobes</figcaption></figure><figure data-cat="wardrobes" tabindex="0"><img data-img="wardrobe-white-mirror" alt="Wardrobes: Wardrobe white mirror" loading="lazy"><figcaption>Wardrobes</figcaption></figure><figure data-cat="tv-stands" tabindex="0"><img data-img="tv-unit-white-black" alt="TV stands: Tv unit white black" loading="lazy"><figcaption>TV stands</figcaption></figure><figure data-cat="tv-stands" tabindex="0"><img data-img="tv-unit-grey" alt="TV stands: Tv unit grey" loading="lazy"><figcaption>TV stands</figcaption></figure><figure data-cat="tv-stands" tabindex="0"><img data-img="tv-stand-white-black" alt="TV stands: Tv stand white black" loading="lazy"><figcaption>TV stands</figcaption></figure><figure data-cat="tv-stands" tabindex="0"><img data-img="tv-stand-sofa" alt="TV stands: Tv stand sofa" loading="lazy"><figcaption>TV stands</figcaption></figure><figure data-cat="coffee-tables" tabindex="0"><img data-img="coffee-table-marble" alt="Coffee tables: Coffee table marble" loading="lazy"><figcaption>Coffee tables</figcaption></figure><figure data-cat="coffee-tables" tabindex="0"><img data-img="coffee-tables-black-gold" alt="Coffee tables: Coffee tables black gold" loading="lazy"><figcaption>Coffee tables</figcaption></figure><figure data-cat="coffee-tables" tabindex="0"><img data-img="coffee-table-white" alt="Coffee tables: Coffee table white" loading="lazy"><figcaption>Coffee tables</figcaption></figure></div></div></section>
 </div>
 <div id="contact"><section class="page-hero"><div class="container"><h1>Contact and reviews</h1><p>Message us, visit the shop, or tell other customers about your experience.</p></div></section>
 <section class="section"><div class="container contact">
@@ -438,8 +439,25 @@ We appreciate your cooperation and look forward to assist you!`;
   ];
   const gallery = $(".gallery");
   if (gallery) {
+    // Remove repeated image cards while preserving the first copy.
+    const imageSources = new Set();
+    $$(".gallery figure").forEach((figure) => {
+      const img = $("img", figure);
+      if (!img) return;
+      const source = img.currentSrc || img.src;
+      if (imageSources.has(source)) {
+        figure.remove();
+      } else {
+        imageSources.add(source);
+      }
+    });
+
+    const seenPhotos = new Set();
     extraPhotos.forEach((name) => {
       if (/logo/i.test(name)) return;
+      if (seenPhotos.has(name)) return;
+      seenPhotos.add(name);
+      if ([...gallery.querySelectorAll("img")].some((img) => decodeURI(img.getAttribute("src") || "").endsWith(name))) return;
       const figure = document.createElement("figure");
       figure.dataset.cat = "photos";
       figure.tabIndex = 0;
@@ -451,6 +469,35 @@ We appreciate your cooperation and look forward to assist you!`;
       const caption = document.createElement("figcaption");
       caption.textContent = "More furniture";
       figure.append(img, caption);
+      gallery.append(figure);
+    });
+
+    const extraVideos = [
+      "VID-20261207-WA0003.mp4","VID-20261207-WA0004.mp4","VID-20261207-WA0005.mp4",
+      "VID-20261207-WA0006.mp4","VID-20261207-WA0007.mp4","VID-20261207-WA0008.mp4",
+      "VID-20261207-WA0009.mp4","VID-20261207-WA0010.mp4","VID-20261207-WA0011.mp4",
+      "VID-20261207-WA0012.mp4","VID-20261207-WA0013.mp4","VID-20261207-WA0014.mp4",
+      "VID-20261207-WA0015.mp4","VID-20261207-WA0016.mp4","VID-20261207-WA0017.mp4",
+      "VID-20261207-WA0018.mp4","VID-20261207-WA0019.mp4","VID-20261207-WA0020.mp4",
+      "VID-20261207-WA0021.mp4","VID-20261207-WA0022.mp4","VID-20261207-WA0023.mp4",
+      "VID-20261207-WA0024.mp4","VID-20261207-WA0025.mp4","VID-20261207-WA0026.mp4",
+      "VID-20261207-WA0027.mp4","VID-20261207-WA0028.mp4","VID-20261207-WA0029.mp4",
+      "VID-20261207-WA0030.mp4","VID-20261207-WA0031.mp4","VID-20261207-WA0033.mp4"
+    ];
+    extraVideos.forEach((name, index) => {
+      const figure = document.createElement("figure");
+      figure.dataset.cat = "videos";
+      figure.tabIndex = 0;
+      const video = document.createElement("video");
+      video.src = name;
+      video.controls = true;
+      video.preload = "metadata";
+      video.playsInline = true;
+      video.loading = "lazy";
+      video.setAttribute("aria-label", `City Furniture video ${index + 1}`);
+      const caption = document.createElement("figcaption");
+      caption.textContent = "Furniture video";
+      figure.append(video, caption);
       gallery.append(figure);
     });
 
